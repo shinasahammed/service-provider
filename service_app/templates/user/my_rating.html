@@ -1,0 +1,84 @@
+{% extends 'user/index.html' %}
+{% block content %}
+{% load static %}
+<style>
+    .star {
+    font-size: 4vh;
+    cursor: pointer;
+    color: yellow;
+  }
+  </style>
+<main id="main">
+
+    <!-- ======= Breadcrumbs ======= -->
+    <section id="breadcrumbs" class="breadcrumbs">
+      <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center">
+          <h2>My rating</h2>
+          <ol>
+            <li><a href="/home">Home</a></li>
+            <li>My rating</li>
+          </ol>
+        </div>
+
+      </div>
+    </section><!-- End Breadcrumbs -->
+
+    <!-- ======= Contact Section ======= -->
+
+    <section id="testimonials" class="testimonials section-bg">
+        <div class="container">
+          <h3 class="mb-5">My rating</h3>
+            <div class="row">
+                  {% if data %}
+                  <div class="col-md-12">
+                      
+                      <div class="table-responsive">
+                      <table class="table table-bordered">
+                          <thead>
+                          <tr>
+                            <th>#</th>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Contact details</th>
+                            <th>Service</th>
+                            <th>Your rating</th>
+                          </tr>
+                          </thead>
+                          <tbody>
+                          {% for i in data %}
+                          <tr>
+                            <td>{{forloop.counter}}</td>
+                            <td><img src="{{i.image}}" class="rounded" style="height: 100px; width:100px;" alt=""></td>
+                            <td>{{i.name}}</td>
+                            <td>
+                                State : {{i.district.state.state}} <br>
+                                District : {{i.district.district}} <br>
+                                Palce : {{i.place}} <br>
+                                Email : {{i.email}} <br>
+                                
+                            </td>
+                            <td>
+                                {{i.service.service_name}} <br>
+                                Experience : {{i.work_experience}} Year <br>
+                            </td>
+                            <td>{{i.rt}} <span class="star">★ </span> </td>
+                          </tr>
+                          {% endfor %}
+                          </tbody>
+                      </table>
+                      </div>
+                          
+                  </div>
+                  {% else %}
+                  <div class="col-md-12">
+                    <h5>Not found any data</h5>
+                  </div>
+                  {% endif %}
+                </div>
+        </div>
+      </section><!-- End Contact Section -->
+
+  </main><!-- End #main -->
+{% endblock content %}

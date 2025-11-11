@@ -1,0 +1,121 @@
+{% extends 'master/index.html' %}
+{% load static %}
+{% block content %}
+
+<div class="h3 mb-3 border-bottom py-2">Service Provider</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="home-tab">
+          <div class="tab-content tab-content-basic">
+            <div class="tab-pane fade show active" id="overview" role="tabpanel" aria-labelledby="overview"> 
+              <div class="row">
+                <div class="col-lg-12 d-flex flex-column">
+                  <div class="row flex-grow">
+                    <div class="col-md-4 col-lg-4 grid-margin">
+                      <div class="card card-rounded">
+                        <div class="card-body card-rounded">
+                          <h4 class="card-title  card-title-dash">Service Provider</h4>
+                          <div class="list align-items-center border-bottom py-2">
+                            <div class="wrapper w-100">
+                              <p class="mb-2 font-weight-medium">
+                                Image
+                              </p>
+                              <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center">
+                                  <i class="mdi mdi-user text-muted me-1"></i>
+                                  <p class="mb-0 text-small text-muted">
+                                    <img src="{{data2.image}}" class="rounded" height="70" width="70" alt=""></p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="list align-items-center border-bottom py-2">
+                            <div class="wrapper w-100">
+                              <p class="mb-2 font-weight-medium">
+                               Service
+                              </p>
+                              <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center">
+                                  <i class="ti-settings text-muted me-1"></i>
+                                  <p class="mb-0 text-small text-muted badge badge-opacity-success px-4">{{data2.service.service_name}}</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="list align-items-center border-bottom py-2">
+                            <div class="wrapper w-100">
+                              <p class="mb-2 font-weight-medium">
+                                User details
+                              </p>
+                              <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center">
+                                  <i class="mdi mdi-account text-muted me-1"></i>
+                                  <p class="mb-0 text-small text-muted">{{data2.name}} | {{data2.email}} | {{data2.contact_number}}</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="list align-items-center border-bottom py-2">
+                            <div class="wrapper w-100">
+                              <p class="mb-2 font-weight-medium">
+                                Location
+                              </p>
+                              <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center">
+                                  <i class="mdi mdi-calendar text-muted me-1"></i>
+                                  <p class="mb-0 text-small text-muted">{{data2.district.state.state}} - <b class="badge badge-opacity-danger">{{data2.district.district}}</b> - <b class="badge badge-opacity-warning">{{data2.place}}</b></p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="list align-items-center border-bottom py-2">
+                            <div class="wrapper w-100">
+                              <p class="mb-2 font-weight-medium">
+                                Experience
+                              </p>
+                              <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center">
+                                  <p class="mb-0 text-small text-muted"><b>{{data2.work_experience}}</b> </p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-8 col-lg-8 grid-margin">
+                        <div class="row">
+                            {% if data %}
+                            {% for i in data %}
+                            <div class="card card-rounded mt-1">
+                                <div class="card-body card-rounded">
+                                    <div class="list border-bottom py-1">
+                                        <div class="wrapper w-100">
+                                        <p class="mb-2 font-weight-medium">
+                                            {{i.user.name}} <small class="float-end text-secondary">{{i.review_date}}</small>
+                                        </p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="d-flex align-items-center"></td>
+                                            <p class="mb-0 text-small text-muted">
+                                                <span class="star">★ </span> {{i.rating}} <br>
+                                                <b>{{i.review}}</b> </p>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+   
+{% endblock content %}

@@ -1,0 +1,211 @@
+{% extends 'master/index.html' %}
+{% load static %}
+{% block content %}
+
+<div class="h3 mb-3 border-bottom py-2">Work details</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="home-tab">
+          <div class="tab-content tab-content-basic">
+            <div class="tab-pane fade show active" id="overview" role="tabpanel" aria-labelledby="overview"> 
+              <div class="row">
+                {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-success">{{message}}</div>       
+                {% endfor %}
+              {% endif %}
+                <div class="col-lg-12 d-flex flex-column">
+                  <div class="row flex-grow">
+                    <div class="col-md-7 col-lg-7 grid-margin">
+                      <div class="card card-rounded">
+                        <div class="card-body card-rounded">
+                          <h4 class="card-title  card-title-dash">Service request</h4>
+                          <div class="row">
+                            <div class="col-6">
+                              <div class="list align-items-center border-bottom py-2">
+                                <div class="wrapper w-100">
+                                  <p class="mb-2 font-weight-medium">
+                                    Request date
+                                  </p>
+                                  <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center">
+                                      <i class="mdi mdi-calendar text-muted me-1"></i>
+                                      <p class="mb-0 text-small text-muted">{{data.requested_date}}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="list align-items-center border-bottom py-2">
+                                <div class="wrapper w-100">
+                                  <p class="mb-2 font-weight-medium">
+                                  Service
+                                  </p>
+                                  <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center">
+                                      <i class="ti-settings text-muted me-1"></i>
+                                      <p class="mb-0 text-small text-muted badge badge-opacity-success px-4">{{data.service.service_name}}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="list align-items-center border-bottom py-2">
+                                <div class="wrapper w-100">
+                                  <p class="mb-2 font-weight-medium">
+                                    User details
+                                  </p>
+                                  <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center">
+                                      <i class="mdi mdi-account text-muted me-1"></i>
+                                      <p class="mb-0 text-small text-muted">{{data.user.name}} || {{data.user.email}} || {{data.user.contact_number}}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="list align-items-center border-bottom py-2">
+                                <div class="wrapper w-100">
+                                  <p class="mb-2 font-weight-medium">
+                                    Location
+                                  </p>
+                                  <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center">
+                                      <i class="mdi mdi-calendar text-muted me-1"></i>
+                                      <p class="mb-0 text-small text-muted">{{data.district.state.state}} - <b class="badge badge-opacity-danger">{{data.district.district}}</b> - <b class="badge badge-opacity-warning">{{data.place}}</b></p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="list align-items-center border-bottom py-2">
+                                <div class="wrapper w-100">
+                                  <p class="mb-2 font-weight-medium">
+                                    Request
+                                  </p>
+                                  <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center">
+                                      <p class="mb-0 text-small text-muted"><b>{{data.title}}</b> <br> {{data.description}}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="col-6">
+                                <div id="map"></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-5 grid-margin">
+                      <div class="row">
+                        <div class="col-12 mb-2">
+                          <div class="card">
+                            
+                            <div class="card-body">
+                              <h4 class="card-title">Work Status</h4>
+                              <div class="media">
+                                <div class="media-body">
+                                  <div class="badge badge-success">
+                                    {% if i.work_status == None %}
+                                    Waiting for approval
+                                    {% else %}
+                                    {{data.work_status}}
+                                    {% endif %}
+                                    </div>
+                                </div>
+                              </div>
+                            </div>
+                            
+                          </div>
+                        </div>
+                        
+                        <div class="col-12">
+                          <div class="card card-rounded">
+                            <div class="card-body">
+                              <div class="d-sm-flex justify-content-between align-items-start">
+                                <div>
+                                  <h4 class="card-title card-title-dash">Worker details</h4>
+                                <p class="card-subtitle card-subtitle-dash">Assigned worker</p>
+                                </div>
+                                <div>
+                                </div>
+                              </div>
+                              
+                              <div class="table-responsive  mt-1">
+                                <table class="table select-table">
+                                    <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Worker</th>
+                                        <th>Location</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                        
+                                        <tr>
+                                            <td>{{forloop.counter}}</td>
+                                            <td>
+                                            <div class="d-flex ">
+                                                <img src="{{data.service_provider.image}}" alt="">
+                                                <div>
+                                                <h6>{{data.service_provider.name}}</h6>
+                                                <p class="badge-opacity-success px-4">{{data.service_provider.service.service_name}}</p>
+                                                Email {{data.service_provider.email}} <br>
+                                              Phone {{data.service_provider.contact_number}} <br>
+                                                </div>
+                                            </div>
+                                            </td>
+                                            
+                                            <td>
+                                            <p><b class="p-2">{{data.service_provider.district.state.state}}</b></p>
+                                            <p><b class="badge badge-opacity-danger">{{data.service_provider.district.district}}</b></p>
+                                            <h6><b class="badge badge-opacity-warning">{{data.service_provider.place}}</b></h6>
+                                            </td>
+                                        </tr> 
+                                        
+                                    </tbody>
+                                </table>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/gh/somanchiu/Keyless-Google-Maps-API@v6.8/mapsJavaScriptAPI.js"></script>
+  <script>
+    function initMap() {
+      
+      var latitude = parseFloat("{{data.latitude}}");
+      var longitude = parseFloat("{{data.longitude}}");
+      var plc= "{{data.title}}";       
+      const myLatlng = { lat: latitude, lng: longitude };
+      const map = new google.maps.Map(document.getElementById("map"), {
+        zoom: 16,
+        center: myLatlng,
+      });
+      const marker = new google.maps.Marker({
+
+      position: { lat: latitude, lng: longitude },
+      map: map,
+      title: "Location "+plc,
+      });
+      
+    }
+
+    window.initMap = initMap;
+  </script>
+            <style>
+              #map {
+                height: 380px;
+                border: 1px solid rgb(199, 197, 197);
+              }
+            </style>
+ 
+{% endblock content %}

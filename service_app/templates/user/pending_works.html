@@ -1,0 +1,92 @@
+{% extends 'user/index.html' %}
+{% block content %}
+{% load static %}
+
+<main id="main">
+
+    <!-- ======= Breadcrumbs ======= -->
+    <section id="breadcrumbs" class="breadcrumbs">
+      <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center">
+          <h2>Pending works</h2>
+          <ol>
+            <li><a href="/home">Home</a></li>
+            <li>Pending works</li>
+          </ol>
+        </div>
+
+      </div>
+    </section><!-- End Breadcrumbs -->
+
+    <!-- ======= Contact Section ======= -->
+
+    <section id="testimonials" class="testimonials section-bg">
+        <div class="container">
+          <h3 class="mb-5">Pending works</h3>
+            <div class="row">
+                {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-success">{{message}}</div>       
+                {% endfor %}
+              {% endif %}
+                  {% if data %}
+                  <div class="col-md-12">
+                      
+                      <div class="table-responsive">
+                      <table class="table table-bordered">
+                          <thead>
+                          <tr>
+                              <th>#</th>
+                              <th>Service</th>
+                              <th>Service request details</th>
+                              <th>Location</th>
+                              <th>Details</th>
+                              <th>Status</th>
+                          </tr>
+                          </thead>
+                          <tbody>
+                          {% for i in data %}
+                          <tr>
+                              <td>{{forloop.counter}}</td>
+                              <td>{{i.service.service_name}}</td>
+                              <td>
+                                  <b>{{i.title}}</b> <br>
+                                  {{i.description}}
+                              </td>
+                              <td>
+                                  State : {{i.district.state.state}} <br>
+                                  District : {{i.district.district}} <br>
+                                  Palce : {{i.place}} 
+                                  
+                              </td>
+                              <td>
+                                <a href="/work_details?sr_id={{i.sr_id}}" class="btn btn-sm btn-primary">Details</a>
+                              </td>
+                              <td>
+                                {% if i.status == "Pending" %}
+                                <div class="alert alert-warning p-2 text-center">Waiting for approval</div>
+                                {% elif i.status == 'Approved' %}
+                                <div class="alert alert-success p-2 text-center">Work accepted</div>
+                                {% elif i.status == 'Rejected' %}
+                                <div class="alert alert-danger p-2 text-center">Work rejeced</div>
+                                {% endif %}
+                                </td>
+                          </tr>
+                          {% endfor %}
+                          </tbody>
+                      </table>
+                      </div>
+                          
+                  </div>
+                  {% else %}
+                  <div class="col-md-12">
+                    <h5>Not found any pending work</h5>
+                  </div>
+                  {% endif %}
+                </div>
+        </div>
+      </section><!-- End Contact Section -->
+
+  </main><!-- End #main -->
+{% endblock content %}

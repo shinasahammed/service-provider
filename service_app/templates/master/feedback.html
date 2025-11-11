@@ -1,0 +1,59 @@
+{% extends 'master/index.html' %}
+{% load static %}
+{% block content %}
+
+<div class="h3 mb-3 border-bottom py-2">Feedback</div>
+<div class="row">
+  {% if messages %}
+  {% for message in messages %}
+  <div class="alert alert-success">{{message}}</div>       
+  {% endfor %}
+{% endif %}
+    {% if data %}
+    <div class="col-md-12">
+        <div class="table-responsive">
+          <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Contact details</th>
+                    <th>Service</th>
+                    <th>Rating</th>
+                    <th>Reviews</th>
+                </tr>
+            </thead>
+            <tbody>
+              {% for i in data %}
+              <tr>
+                <td>{{forloop.counter}}</td>
+                            <td><img src="{{i.image}}" class="rounded" style="height: 100px; width:100px;" alt=""></td>
+                            <td>{{i.name}}</td>
+                            <td>
+                                State : {{i.district.state.state}} <br>
+                                District : {{i.district.district}} <br>
+                                Palce : {{i.place}} <br>
+                                Email : {{i.email}} <br>
+                                Contact number : {{i.contact_number}} <br>
+                            </td>
+                            <td>
+                                {{i.service.service_name}} <br>
+                                Experience : {{i.work_experience}} Year <br>
+                            </td>
+                            <td><span class="star">★ </span> {{i.rt}}</td>
+                            <th><a href="/user_review?sp_id={{i.sp_id}}" class="btn btn-sm btn-primary">Reviews</a></th>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-md-12">
+      <h5>Not found any feedback</h5>
+    </div>
+    {% endif %}
+  </div>
+ 
+{% endblock content %}

@@ -1,0 +1,77 @@
+{% extends 'master/index.html' %}
+{% load static %}
+{% block content %}
+
+<div class="h3 mb-3 border-bottom py-2">Service provider List</div>
+<div class="row">
+  {% if messages %}
+  {% for message in messages %}
+  <div class="alert alert-success">{{message}}</div>       
+  {% endfor %}
+{% endif %}
+    {% if data %}
+    <div class="col-md-12">  
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead>
+            <tr>
+                <th>#</th>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Contact details</th>
+                <th>Service</th>
+                <th>Proof & Certificates</th>
+                <th>Status</th>
+                <th>#</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in data %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td><img src="{{i.image}}" style="height: 100px; width:100px;" alt=""></td>
+                <td>{{i.name}}</td>
+                <td>
+                    State : {{i.district.state.state}} <br>
+                    District : {{i.district.district}} <br>
+                    Palce : {{i.place}} <br>
+                    Email : {{i.email}} <br>
+                    Contact number : {{i.contact_number}} <br>
+                    Address : {{i.address}}
+                </td>
+                <td>
+                    {{i.service.service_name}} <br>
+                    Experience : {{i.work_experience}} Year <br>
+                </td>
+                <td>
+                  <a href="{{i.proof}}" target="_blank">Proof</a><br><br>
+                    <a href="{{i.certifications}}" target="_blank">Certificates</a>
+                </td>
+                <td>
+                    {% if i.log.approval_status == 'Approved' %}
+                    <div class="p-1 text-center" style="background-color: rgb(166, 240, 176);">{{i.log.approval_status}}</div>
+                    {% elif i.log.approval_status == 'Rejected' %}
+                    <div class="p-1 text-center" style="background-color: rgb(247, 153, 153);">{{i.log.approval_status}}</div>
+                    {% endif %}
+                </td>
+                <td>
+                  {% if i.log.approval_status == 'Approved' %}
+                    <a href="/worker_approval?log_id={{i.log_id}}&approval_status=Rejected" class="btn btn-sm btn-danger" style="width: 120px;">Deny access</a>
+                  {% elif i.log.approval_status == 'Rejected' %}
+                  <a href="/worker_approval?log_id={{i.log_id}}&approval_status=Approved" class="btn btn-sm btn-info" style="width: 120px;">Allow access</a>
+                  {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% else %}
+    <div class="col-md-12">
+      <h5>Not found any worker</h5>
+    </div>
+    {% endif %}
+  </div>
+     
+{% endblock content %}

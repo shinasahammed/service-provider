@@ -1,0 +1,92 @@
+{% extends 'user/index.html' %}
+{% block content %}
+{% load static %}
+
+<main id="main">
+
+    <!-- ======= Breadcrumbs ======= -->
+    <section id="breadcrumbs" class="breadcrumbs">
+      <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center">
+          <h2>Service provider details</h2>
+          <ol>
+            <li><a href="/home">Home</a></li>
+            <li>Service provider details</li>
+          </ol>
+        </div>
+
+      </div>
+    </section><!-- End Breadcrumbs -->
+
+
+    <section id="contact" class="contact">
+      <div class="container">
+
+        <div class="row justify-content-center" data-aos="fade-up">
+
+          <div class="col-lg-10">
+
+            <div class="info-wrap">
+              <div class="row">
+                <div class="col-lg-3 info mt-4 mt-lg-0">
+                  <img src="{{data.image}}" class="rounded" height="100" width="100" alt="">
+                  <h6 class="mt-1"><b>|| {{data.service.service_name}} ||</b></h6>
+                  Experience : {{data.work_experience}} Year
+                </div>
+
+                <div class="col-lg-4 info mt-4 mt-lg-0">
+                  <h4>{{data.name}}</h4>
+                  <p>Email : {{data.email}}</p>
+                  <p>State : {{data.district.state.state}}</p>
+                  <p>District : {{data.district.district}}</p>
+                  <p>Place : {{data.place}}</p>
+                </div>
+
+                <div class="col-lg-4 info mt-4 mt-lg-0">
+                  <i class="bi bi-star"></i>
+                  <h4 class="mt-2">{{rat.rat}}</h4>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+        </div>
+        </section>
+
+        <section id="testimonials" class="testimonials section-bg">
+            <div class="section-title">
+                <h6>Reviews</h6>
+              </div>
+              {% if rev %}
+            <div class="container">
+      
+              <div class="row">
+      {% for i in rev %}
+                <div class="col-lg-12 mt-2" data-aos="fade-up">
+                  <div class="testimonial-item p-3">
+                    <img src="{% static 'master/images/faces/im.jpg' %}" class="testimonial-img" alt="">
+                    <h3>{{i.user.name}}</h3>
+                    <h4>{{i.review_date}}</h4>
+                    <p>
+                      <i class="bx bxs-quote-alt-left quote-icon-left"></i>
+                      {{i.review}}
+                      <i class="bx bxs-quote-alt-right quote-icon-right"></i>
+                    </p>
+                  </div>
+                </div>
+                {% endfor %}
+      
+              </div>
+      
+            </div>
+            {% else %}
+            <h5>No Reviews</h5>
+            {% endif %}
+          </section>
+
+  </main><!-- End #main -->
+
+{% endblock content %}

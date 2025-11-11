@@ -1,0 +1,321 @@
+{% extends 'user/index.html' %}
+{% block content %}
+{% load static %}
+
+<style>
+  .star {
+  font-size: 4vh;
+  cursor: pointer;
+  color: yellow;
+}
+</style>
+<main id="main">
+
+    <!-- ======= Breadcrumbs ======= -->
+    <section id="breadcrumbs" class="breadcrumbs">
+      <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center">
+          <h2>Service request</h2>
+          <ol>
+            <li><a href="/home">Home</a></li>
+            <li>Service request</li>
+          </ol>
+        </div>
+
+      </div>
+    </section><!-- End Breadcrumbs -->
+
+
+    <section id="contact" class="contact">
+      {% if messages %}
+            {% for message in messages %}
+            <h6 class="alert alert-success">{{message}}</h6>       
+            {% endfor %}
+        {% endif %}
+      <div class="container">
+
+        <div class="row justify-content-center" data-aos="fade-up">
+
+          <div class="col-lg-12">
+
+            <div class="info-wrap">
+              <div class="row">
+                <div class="col-lg-3 info mt-4 mt-lg-0">
+                  <img src="{{data.image}}" class="rounded" height="100" width="100" alt="">
+                  <h6 class="mt-1"><b>|| {{data.service.service_name}} ||</b></h6>
+                  Experience : {{data.work_experience}} Year
+                </div>
+
+                <div class="col-lg-4 info mt-4 mt-lg-0">
+                  <h4>{{data.name}}</h4>
+                  <p>Email : {{data.email}}</p>
+                  <p>State : {{data.district.state.state}}</p>
+                  <p>District : {{data.district.district}}</p>
+                  <p>Place : {{data.place}}</p>
+                </div>
+
+                <div class="col-lg-4 info mt-4 mt-lg-0">
+                  <h4>Rating</h4>
+                  <p><span class="star">★ </span><b class="h5">{{rat.rat}}</b></p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+        </div>
+        </section>
+
+    <!-- ======= Contact Section ======= -->
+    <section id="blog" class="blog">
+        <div class="container" data-aos="fade-up">
+          <div class="section-title">
+            <h2>SERVICE REQUEST</h2>
+          </div>
+          <div class="row">
+            
+            <div class="col-lg-3 entries">
+                
+              <article class="entry">
+  
+                <div class="entry-img">
+                  <img src="{{data.service.image}}" alt="" class="img-fluid">
+                </div>
+  
+                <h2 class="entry-title">
+                  <a href="blog-single.html">{{data.service.service_name}}</a>
+                </h2>
+  
+                <div class="entry-content">
+                  <p>
+                    {{data.service.description}}
+                  </p>
+                  <div class="read-more">
+                    <!-- <a href="blog-single.html">Read More</a> -->
+                  </div>
+                </div>
+  
+              </article><!-- End blog entry -->
+  
+            </div><!-- End blog entries list -->
+            <div class="col-lg-9">
+              
+                <form method="post" acction="/service_request/" id="myform">
+                  {% csrf_token %}
+                  <div class="row">
+                  <div class="col-6">
+                    <div class="row">
+                      <div class="col-md-12 form-group mt-3 mt-md-0">
+                        <input type="hidden" value="{{data.service_id}}" name="service_id">
+                        <input type="hidden" value="{{data.sp_id}}" name="service_provider_id">
+                          <label for="State" class="form-label">State</label>
+                          <select class="form-control" required name="state_id" id="State">
+                              <option value="">--Select--</option>
+                              {% if state %} 
+                                {% for i in state %}
+                                <option value="{{i.state_id}}">{{i.state}}</option>
+                                {% endfor %}
+                              {% endif %}
+                            </select>
+                      </div>
+                      <div class="col-md-12 form-group mt-3 mt-md-0">
+                          <label for="district" class="form-label">District</label>
+                          <select class="form-control" required id="district" name="district_id">
+                              <option value="">--Select--</option>
+                            </select>
+                      </div>
+                      <div class="col-md-12 form-group mt-3 mt-md-0">
+                          <label for="Place" class="form-label">Place</label>
+                        <input type="text" class="form-control" name="place" id="Place" required>
+                      </div>
+                      <div class="col-md-12 form-group mt-3 mt-md-0">
+                          <label for="title" class="form-label">Title</label>
+                        <input type="text" class="form-control" name="title" id="title" required>
+                      </div>
+                      <div class="col-md-12 form-group mt-3 mt-md-0">
+                          <label for="description" class="form-label">Description</label>
+                          <textarea class="form-control" name="description" rows="2" placeholder="description" required></textarea>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="row">
+                      <div class="col-md-6 form-group mt-3 mt-md-0">
+                        <label for="latitude" class="form-label">Latitude</label>
+                        <input type="text" class="form-control" name="latitude" id="latitude" required>
+                      </div>
+                      <div class="col-md-6 form-group mt-3 mt-md-0">
+                        <label for="longitude" class="form-label">Longitude</label>
+                        <input type="text" class="form-control" name="longitude" id="longitude" required>
+                      </div>
+                      <div class="col-md-12 form-group mt-3 mt-md-0">
+                        <div id="map" class="mt-2"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mt-2"><button type="submit" class="btn btn-success w-25">Submit</button></div>
+                </div>
+                </form>
+              
+          </div>
+  
+        </div>
+      </section>
+  </main><!-- End #main -->
+
+  <script src="https://cdn.jsdelivr.net/gh/somanchiu/Keyless-Google-Maps-API@v6.8/mapsJavaScriptAPI.js"></script>
+            <script>
+              function initMap() {
+                let latText = document.getElementById("latitude");
+                let longText = document.getElementById("longitude");
+                const myLatlng = { lat: 9.264758, lng: 76.787041 };
+                const map = new google.maps.Map(document.getElementById("map"), {
+                  zoom: 16,
+                  center: myLatlng,
+                });
+                
+                google.maps.event.addListener(map, 'click', function (event) {
+                  var lat = event.latLng.lat();
+                  var lng = event.latLng.lng();
+                  
+                  latText.value = lat;
+                  longText.value = lng;
+                  
+                });
+              }
+
+              window.initMap = initMap;
+            </script>
+            <style>
+              #map {
+                height: 400px;
+                border: 1px solid rgb(199, 197, 197);
+              }
+            </style>
+
+  <script src="{% static 'Validation/jquery-1.11.1.min.js' %}"></script>
+<script src="{% static 'Validation/jquery_validate.js' %}"></script>
+<script src="{% static 'Validation/additional_validate.js' %}"></script>
+
+<script>
+    (function ($, W, D)
+    {
+    var JQUERY4U = {};
+    JQUERY4U.UTIL =
+    {
+    setupFormValidation: function ()
+    {
+    $.validator.addMethod(
+    "regex",
+    function(value, element, regexp) {
+    var check = false;
+    return this.optional(element) || regexp.test(value);
+    },
+    "Not a valid Input."
+    );
+    
+    //form validation rules
+    $("#myform").validate({
+    ignore: [],
+    rules: {
+                
+        name: {
+                      required: true,
+                      regex : /^[A-Za-z ]+$/,
+                      minlength: 3,
+        
+                    },
+                   
+                    contact_number: {
+                        required: true,
+                        digits:true,
+                           minlength: 10,
+                           maxlength: 10,
+                           regex : /^(?:(?:\+|0{0,2})91(\s*[\-]\s*)?|[0]?)?[6789]\d{9}$/
+                    },
+
+                   
+        
+                    email: {
+                     required: true,
+                     regex :  /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/
+        
+                    },
+                    username: {
+                        required: true,
+                        regex : /^[A-Za-z0-9@]+$/,
+                        minlength: 5,
+                        maxlength: 15,
+        
+                    },
+                    password: {
+                        required: true,
+                         regex : /^[A-Za-z0-9@#*]+$/,
+                         minlength: 5,
+                        maxlength: 15,
+        
+                    },
+                    cpas: {
+                        required: true,
+                           regex : /^[A-Za-z0-9@#*]+$/,
+                           minlength: 5,
+                          maxlength: 15,
+                      equalTo: "#password"
+        
+                    },
+                
+               
+               
+                
+              },
+              messages: {
+    
+                phone: "Please Enter Valid 10 digit Phone Number - Starting from 6, 7 or 8 or 9",
+                username: "Please Enter Valid User Name(5-15 digit alphanumeric username",
+                password: "Please Enter Valid Password Name(5-15 digit alphanumeric  password  and @#* also allowed",
+                cpas: "Please Enter Valid Password Name(5-15 digit alphanumeric confirm password and same as password and @#* also allowed",
+                uname:"User name is not available",
+    },
+    submitHandler: function (form) {
+    form.submit();
+    }
+    });
+    }
+    }
+    //when the dom has loaded setup form validation rules
+    $(D).ready(function ($) {
+    JQUERY4U.UTIL.setupFormValidation();
+    });
+    })(jQuery, window, document);
+    </script>
+
+<script>
+    $(document).ready(function(){
+        $("#State").change(function(){
+        var state_id = $(this).val();
+
+$.ajax({
+
+    url: '/display_district/',
+    data: {
+        'state_id': state_id
+    },
+    dataType: 'json',
+    success: function (data) {
+
+
+        let html_data = '<option value="">--Select--</option>';
+data.forEach(function (data) {
+html_data += `<option value="${data.district_id}">${data.district}</option>`
+});
+$("#district").html(html_data);
+
+    }
+});
+
+        });
+    });
+    </script> 
+{% endblock content %}
